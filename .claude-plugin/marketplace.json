@@ -10,7 +10,7 @@
     {
       "name": "answerbit",
       "description": "Connect to Answerbit GEO MCP server with the official Answerbit GEO skill covering 34 tools (27 read + 7 confirmed write).",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "author": {
         "name": "Answerbit"
       },
