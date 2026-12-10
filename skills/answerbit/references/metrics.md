@@ -11,6 +11,7 @@
 
 - **Direction**: `avg_rank` / `average_rank` is **lower is better** (negative delta = rank improved). All other core metrics are **higher is better**.
 - **No recalculation**: Always trust server-returned rates, averages, ranks, and deltas.
+- **Scheduled monitoring cadence**: `get_brand_context`, `list_brands`, and trend responses (`meta.monitoring_schedule`) expose each brand's active monitoring schedule (`source`, `summary`, per-platform `frequency_count` / `frequency_unit`). Sparse dates in a daily trend (e.g., 2 dates in a 7-day window for a 2/week brand) reflect normal scheduled collection rather than missing data; if `summary` reports `"scheduled monitoring paused"`, state that scheduled runs are paused.
 
 ---
 
