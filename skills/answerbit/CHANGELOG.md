@@ -2,18 +2,17 @@
 
 ## 2.3.0
 
-- Rewrote `SKILL.md` as a scenario-driven agent runbook instead of a compressed reference table: organized around pre-flight orientation, task-flow routing, write guardrails, and high-frequency caliber pitfalls while keeping protocol details in `references/`.
+- Restructured `SKILL.md` around scenario-driven workflows, routing forks, and caliber guardrails, keeping detailed parameter tables and error recovery in `references/`.
 
 ## 2.2.0
 
-- Rewrote `SKILL.md` and all four `references/` documents in concise, idiomatic English for stronger cross-model instruction following and lower token overhead (while replying in the user's language).
-- Moved protocol-level details out of `SKILL.md` into `references/` and cleaned up non-standard frontmatter fields.
-- Added automated GitHub Actions validation for plugin manifests, skill frontmatter, references, and sanitization checks.
+- Standardized skill instructions and reference guides in English for consistent cross-model execution and lower context overhead.
+- Added automated GitHub Actions validation for plugin manifests, skill metadata, and reference links.
 
 ## 2.1.0
 
-- Aligned `allowed-tools` frontmatter with all 34 registered Answerbit MCP tools (27 read + 7 write), adding `create_title`, `create_competitor`, `get_brand_search_queries`, and `get_cited_page_detail`.
-- Documented the active workspace subscription prerequisite and expiry error recovery guidance.
+- Added coverage for `create_title`, `create_competitor`, `get_brand_search_queries`, and `get_cited_page_detail` (34 tools total: 27 read + 7 write).
+- Added workspace subscription requirement and expiry handling guidance.
 
 ## 2.0.0
 
