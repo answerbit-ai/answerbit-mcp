@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0
+
+- Added monitoring schedule interpretation guidance (`monitoring_schedule` in brand context and trend metadata) so agents distinguish scheduled sampling cadence (such as twice-weekly runs) from missing data.
+
 ## 2.3.0
 
 - Restructured `SKILL.md` around scenario-driven workflows, routing forks, and caliber guardrails, keeping detailed parameter tables and error recovery in `references/`.

@@ -4,7 +4,7 @@ description: "Use when analyzing or managing brand GEO (Generative Engine Optimi
 allowed-tools: get_brand_context, list_workspaces, list_brands, list_titles, list_prompts, get_prompt_detail, get_brand_visibility, get_visibility_trend, compare_brand_visibility, create_competitor, get_brand_reputation, get_prompt_answers, get_prompt_answer_detail, get_brand_search_queries, get_prompt_citations, list_citation_domains, get_citation_domain, list_cited_pages, get_cited_page_detail, list_shopping_products, get_shopping_performance, get_shopping_product_detail, list_owned_articles, get_owned_article_detail, create_tracked_article, create_title, create_prompts, archive_prompts, update_prompt_metadata, trigger_prompt_run, get_credit_context, list_credit_usage, get_billing_rules, estimate_operation_cost
 metadata:
   author: Answerbit
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Answerbit GEO
@@ -62,6 +62,7 @@ All **7 write tools** (`create_title`, `create_competitor`, `create_prompts`, `a
 
 ## 4. Caliber Pitfalls That Trip Agents Up
 
+- **Distinguish scheduled cadence from missing data.** Brands run on configurable schedules (for example, twice per week rather than daily). Always check `monitoring_schedule` from `get_brand_context`, `list_brands`, or the trend response `meta` before calling sparse trend dates "missing data". Two sample dates in a 7-day window under a twice-weekly schedule is complete coverage — explain it in terms of the brand's schedule instead of warning about missing daily points.
 - **Do not report "no sample" as `0%`.** When no answers exist in the window, say there is no sample and suggest widening the date range or relaxing filters. Only report `0%` when valid samples exist and the measured value is zero.
 - **Do not flip rank direction.** Lower `avg_rank` / `average_rank` is **better** (a negative change means rank improved). All other core metrics are higher is better.
 - **Do not recalculate server metrics.** Trust server-returned percentages, averages, ranks, and deltas as-is. Never sum per-platform deduplicated product counts across platforms.
