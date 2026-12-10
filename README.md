@@ -1,53 +1,140 @@
 # Answerbit MCP & Agent Skills
 
-Official agent skills and Claude Code plugin for the **[Answerbit](https://answerbit.qq.com)** GEO (Generative Engine Optimization) MCP server.
+Official agent skills and plugin bundle for the **[Answerbit](https://answerbit.qq.com)** GEO (Generative Engine Optimization) MCP server.
 
-Answerbit tracks how brands are mentioned, ranked, and cited across AI answer engines. Connecting your AI agent to the Answerbit MCP server together with this skill helps it choose the right tools across all **34 MCP tools** (27 read + 7 confirmed write), follow metric calibers accurately, and enforce the `prepare → confirm → commit` protocol for write operations.
+Answerbit tracks how brands are mentioned, ranked, cited, and featured across AI answer engines. Pairing the remote MCP server (`https://answerbit.qq.com/mcp`) with this skill equips your AI agent to route across all **34 MCP tools** (27 read + 7 confirmed write), quote metrics with console-identical calibers, and enforce preview-before-commit guardrails on every write.
 
 ## Prerequisites
 
-- An active **Answerbit** workspace subscription (required for workspace data queries and write operations).
-- OAuth sign-in is triggered automatically on first connection — no static token needs to be pasted.
+- An active **Answerbit** workspace subscription (or free trial).
+- Authentication uses **OAuth 2.1 + PKCE** in your browser on first connection — no static API key required.
 
-## Install
+---
 
-### Option 1: Install the Agent Skill via `skills` CLI (Cursor, Claude Code, Codex, Antigravity, etc.)
+## Client Setup
+
+### Claude Code
+
+**Option A — Bundled Plugin (MCP + Skill in one step, recommended)**
+
+Run these two commands sequentially inside Claude Code:
+
+```text
+/plugin marketplace add answerbit-ai/answerbit-mcp
+```
+
+```text
+/plugin install answerbit@answerbit-mcp
+```
+
+Then run `/mcp`, select `answerbit`, and complete browser OAuth sign-in.
+
+**Option B — Standalone CLI + Skill**
+
+```bash
+claude mcp add --transport http answerbit https://answerbit.qq.com/mcp
+```
 
 ```bash
 npx skills add answerbit-ai/answerbit-mcp
 ```
 
-Then add the remote Answerbit MCP server to your client configuration:
+---
+
+### Cursor
+
+1. Open **Settings → MCP** (or edit `~/.cursor/mcp.json`) and add:
 
 ```json
 {
   "mcpServers": {
     "answerbit": {
-      "type": "http",
       "url": "https://answerbit.qq.com/mcp"
     }
   }
 }
 ```
 
-> Client config keys vary slightly by editor (for example, Cursor / Claude Code use `mcpServers`, VS Code uses `servers`).
+2. Install the official agent skill:
 
-### Option 2: Install as a Claude Code Plugin (MCP + Skill bundled)
-
-In Claude Code:
-
-```text
-/plugin marketplace add answerbit-ai/answerbit-mcp
-/plugin install answerbit@answerbit-mcp
+```bash
+npx skills add answerbit-ai/answerbit-mcp
 ```
 
-This registers both the remote Answerbit MCP server (`https://answerbit.qq.com/mcp`) and the `answerbit` agent skill in one step.
+3. Click **Connect / Needs Login** in Cursor's MCP panel to complete browser OAuth sign-in.
+
+---
+
+### Antigravity
+
+1. Add `answerbit` to your global MCP config (`~/.gemini/config/mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "answerbit": {
+      "url": "https://answerbit.qq.com/mcp"
+    }
+  }
+}
+```
+
+2. Install the official agent skill:
+
+```bash
+npx skills add answerbit-ai/answerbit-mcp
+```
+
+Browser OAuth sign-in starts automatically on first tool use.
+
+---
+
+### Codex
+
+1. Register the remote MCP server and install the skill:
+
+```bash
+codex mcp add answerbit --url https://answerbit.qq.com/mcp
+```
+
+```bash
+npx skills add answerbit-ai/answerbit-mcp
+```
+
+2. Sign in via browser OAuth:
+
+```bash
+codex mcp login answerbit
+```
+
+---
+
+### Other MCP Clients
+
+Any client supporting **Streamable HTTP** and **OAuth 2.1 + PKCE** can connect to `https://answerbit.qq.com/mcp` (config keys vary by client, e.g. `mcpServers` or `servers`), and install the skill via:
+
+```bash
+npx skills add answerbit-ai/answerbit-mcp
+```
+
+---
+
+## First Prompts to Try
+
+Once connected, verify your setup with any of these prompts (Answerbit replies in your language):
+
+- `"Show the brands, competitors, and AI platforms available in my workspace."`
+- `"Summarize this brand's 30-day GEO visibility by platform and compare against competitors."`
+- `"Analyze recent negative reputation trends and show representative AI answers."`
+- `"Prepare to create these monitoring prompts and estimate the credit cost before I confirm."`
+
+---
 
 ## Included Skills
 
 | Skill | Description |
 | --- | --- |
-| [`answerbit`](skills/answerbit/SKILL.md) | Official Answerbit GEO MCP guide: context & handle handling, 34-tool routing table, metric calibers, analysis playbooks, confirmed write workflows, and error recovery. |
+| [`answerbit`](skills/answerbit/SKILL.md) | Official Answerbit GEO runbook: pre-flight context & brand disambiguation, scenario-driven routing across all 34 tools, confirmed write guardrails, caliber pitfalls, and on-demand reference docs. |
 
 ### Capability Coverage (34 Tools)
 
