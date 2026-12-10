@@ -1,34 +1,34 @@
-# 错误处理与异常恢复
+# Error Handling & Recovery
 
-## 1. 名称歧义（`ambiguous`）
+## 1. Ambiguous Names (`ambiguous`)
 
-- 品牌、分组、标签、竞品、提问支持按名称/别名查询；当服务端返回多个候选项时，**不得自行猜测**。
-- 将候选名称与对应上下文简洁展示给用户，或在已有唯一目标且上下文明确时使用候选中的 `handle` 重试。
+- Brands, groups, tags, competitors, and prompts accept names or aliases. When the server returns multiple candidates, **never guess**.
+- Present the candidates with distinguishing context (such as brand `note`) and ask the user to choose, or retry with the exact `handle` if the user already specified it unambiguously.
 
-## 2. 空结果与无样本区分
+## 2. Empty Results, No Samples, and Truncation
 
-- **`filter` 命中 0 条提问**：工具会返回空结果并保持完整 `applied_scope`，应提醒用户放宽 `filter`（例如检查 `prompt_status` 是否误选 `archived`、或跨字段 AND 过严）。
-- **有提问但 `status=no_sample`**：说明该时间段/平台下暂无已采集的回答记录，不得解释为 0%，建议扩大 `date_range` 或切换平台。
-- **响应截断**：看到 `has_more=true`、`products_truncated=true` 或 `meta.warnings` 时，如实告知当前仅为部分数据，并说明可继续翻页或改用分页列表工具。
+- **`filter` matches 0 prompts**: Tools return empty results with the full `applied_scope`. Suggest relaxing `filter` (e.g., check `prompt_status` or overly narrow cross-field AND conditions).
+- **`status="no_sample"`**: Means zero collected answers exist for that window/platform. **Never report as `0%`**; suggest widening `date_range` or switching platforms.
+- **Truncated responses**: When `has_more=true`, `products_truncated=true`, or `meta.warnings` appears, state clearly that results are partial and offer to paginate or switch to a paginated list tool.
 
-## 3. 分页游标失效
+## 3. Expired Pagination Cursors
 
-- 翻页必须原样使用 `next_cursor`，且保持同一 `limit`、筛选条件与查询范围。
-- 若游标因条件变更、超时或过期失效，向用户说明后从首页（不传 `cursor`）重新查询。
+- Reuse `next_cursor` verbatim with the exact same `limit`, `scope`, and `filter`.
+- If a cursor expires or becomes invalid after changing parameters, inform the user and restart from page 1 (omit `cursor`).
 
-## 4. 写操作确认与异常处理
+## 4. Write Confirmation & State Errors
 
-| 状态 / 错误 | 处理方式 |
-|---|---|
-| `state=needs_input` | 按服务端返回的候选、冲突列表或缺失字段向用户追问；**禁止 commit** |
-| URL 冲突（`create_tracked_article`） | 展示冲突 URL 与已存在文章，询问用户剔除冲突项、改用正文导入或放弃 |
-| 品牌无可用监测模型（`create_prompts`） | 告知用户该品牌未开启任何监测模型，请先在 Answerbit 控制台开启后再重试 |
-| `confirmation_token` 过期 / 已消费 / 状态冲突 | 告知用户预览已失效，**重新执行 `prepare`** 并请用户再次确认 |
-| 用户取消确认 | 不调用 `commit`，明确反馈“已取消，未做任何数据修改” |
+| State / Error | Required action |
+| --- | --- |
+| `state="needs_input"` | Follow up on the returned candidates, conflicts, or missing fields; **do not commit** |
+| URL conflict (`create_tracked_article`) | Show conflicting URLs and existing articles; ask whether to drop conflicts, switch to text import, or cancel |
+| No enabled monitoring models (`create_prompts`) | Tell the user to enable at least one monitoring model on the brand in the Answerbit console first |
+| `confirmation_token` expired / consumed / conflict | Inform the user the preview expired, **re-run `prepare`**, and request fresh confirmation |
+| User cancels | Do not call `commit`; confirm clearly that no data was modified |
 
-## 5. 认证、权限与限流
+## 5. Auth, Subscription, Permissions & Response Size
 
-- **未授权 / Token 失效（401）**：提示用户重新完成 OAuth 登录授权。
-- **工作区订阅过期 / 无有效套餐**：告知用户当前工作区订阅已过期或未开通有效套餐，引导前往 Answerbit 控制台续费/开通，或切换至有有效订阅的工作区，**禁止静默重试**。
-- **权限不足 / 跨工作区访问（403）**：若当前授权仅绑定单个工作区且用户希望查询其他工作区，提示用户**重新连接授权并选择目标工作区**；若缺少 `geo:write` 或品牌编辑权限，提示重新授权或联系工作区管理员，**禁止静默重试或绕过**。
-- **单页响应过大**：缩小 `page.limit`，或在 `get_prompt_answers` 中先不拉 `include=["answer"]`，定位到具体 `task` 后再调 `get_prompt_answer_detail`。
+- **Unauthorized / token expired (`401`)**: Ask the user to re-authenticate via OAuth.
+- **Expired or missing workspace subscription**: Inform the user that the workspace lacks an active plan, guide them to renew in the Answerbit console or switch to an active workspace, and **do not retry silently**.
+- **Forbidden / cross-workspace access (`403`)**: If the token is bound to a single workspace and the user requests another workspace, instruct them to reconnect and select the target workspace. If `geo:write` or brand edit permissions are missing, advise re-authorizing or contacting a workspace admin — **never retry or attempt workarounds**.
+- **Oversized page response**: Reduce `page.limit`, or omit `include=["answer"]` in `get_prompt_answers` and inspect specific records via `get_prompt_answer_detail`.
