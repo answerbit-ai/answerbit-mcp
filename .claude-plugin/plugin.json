@@ -1,0 +1,22 @@
+{
+  "name": "answerbit",
+  "version": "2.1.0",
+  "description": "Answerbit GEO MCP server and agent skill for brand AI visibility, competitor benchmarking, reputation, AI answer analysis & citations, shopping cards, tracked content, credit usage, and confirmed write workflows.",
+  "author": {
+    "name": "Answerbit",
+    "url": "https://answerbit.qq.com"
+  },
+  "homepage": "https://answerbit.qq.com",
+  "repository": "https://github.com/answerbit-ai/answerbit-mcp",
+  "license": "MIT",
+  "keywords": [
+    "answerbit",
+    "geo",
+    "mcp",
+    "ai-visibility",
+    "brand-monitoring",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

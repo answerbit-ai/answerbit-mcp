@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "answerbit-mcp",
+  "description": "Official Answerbit GEO MCP server plugin and agent skills for AI visibility, competitor benchmarking, brand reputation, citations, shopping cards, tracked content, and credit analysis.",
+  "owner": {
+    "name": "Answerbit",
+    "email": "mingwei202410@126.com"
+  },
+  "plugins": [
+    {
+      "name": "answerbit",
+      "description": "Connect to Answerbit GEO MCP server with the official Answerbit GEO skill covering 34 tools (27 read + 7 confirmed write).",
+      "version": "2.1.0",
+      "author": {
+        "name": "Answerbit"
+      },
+      "category": "productivity",
+      "source": "./"
+    }
+  ]
+}
