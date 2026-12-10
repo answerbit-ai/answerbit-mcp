@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0
+
+- Rewrote `SKILL.md` as a scenario-driven agent runbook instead of a compressed reference table: organized around pre-flight orientation, task-flow routing, write guardrails, and high-frequency caliber pitfalls while keeping protocol details in `references/`.
+
 ## 2.2.0
 
 - Rewrote `SKILL.md` and all four `references/` documents in concise, idiomatic English for stronger cross-model instruction following and lower token overhead (while replying in the user's language).
