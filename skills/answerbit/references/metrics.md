@@ -17,15 +17,17 @@
 
 ## 2. Visibility Metrics (`visibility`)
 
-| Metric key | Unit | Direction | Definition |
-| --- | --- | --- | --- |
-| `visibility_score` | score | Higher is better | Composite Answerbit brand visibility score |
-| `mention_rate` | % | Higher is better | Share of valid AI answers mentioning the target brand |
-| `avg_rank` | rank | Lower is better | Average rank position across answers with valid rank samples |
-| `first_recommendation_rate` | % | Higher is better | Share of valid answers ranking the brand #1 |
-| `top3_rate` | % | Higher is better | Share of valid answers ranking the brand in the top 3 |
-| `citation_rate` | % | Higher is better | Share of valid answers citing the brand's official website |
-| `citation_count` | count | Higher is better | Citations of the brand's tracked articles (trend-only; ignores prompt-level filters) |
+Always report metrics using official Answerbit console names (English names for English replies; Chinese names for Chinese replies). Note that `visibility_score` maps to **Prominence Score** (**曝光分数**), distinct from `mention_rate` (**Mention Rate** / **品牌提及率**, which parts of the English console also label *AI Visibility Score*).
+
+| Metric key | Console Name (EN) | Console Name (ZH) | Unit | Direction | Definition |
+| --- | --- | --- | --- | --- | --- |
+| `visibility_score` | **Prominence Score** | **曝光效果分数 / 曝光分数** | score (0-100) | Higher is better | Composite score weighting brand mention, ranking position, and sentiment (unmentioned answers score 0) |
+| `mention_rate` | **Mention Rate** *(AI Visibility Score)* | **品牌提及率 / 提及率** | % | Higher is better | Share of completed AI answers mentioning the target brand |
+| `avg_rank` | **Average Rank** *(Brand Mention Ranking)* | **平均排名** | rank | Lower is better | Mean ranking position across mentioned answers with valid rank samples (unmentioned answers excluded) |
+| `first_recommendation_rate` | **First-Recommendation Rate** | **首推率** | % | Higher is better | Share of completed answers where the brand's best rank is #1 |
+| `top3_rate` | **Top-3 Mention Rate** | **TOP3 提及率** | % | Higher is better | Share of completed answers where the brand's best rank is within top 3 |
+| `citation_rate` | **Official Website Citation Rate** | **品牌官网引用率** | % | Higher is better | Share of completed answers citing the brand's official domain or subdomain |
+| `citation_count` | **Tracked Article Citations** | **追踪文章引用次数** | count | Higher is better | Citations of the brand's tracked articles (trend-only; ignores prompt-level filters) |
 
 - `get_brand_visibility(breakdown="brand")` also returns `article_summary` (newly added & total tracked articles, citation count, effective rate, longest citation streak, and related article handle).
 - `get_brand_visibility(breakdown="title")` applies only `filter.titles` and `filter.tags`, ignoring `filter.prompts` and `filter.prompt_query` (flagged in `meta.warnings`).
