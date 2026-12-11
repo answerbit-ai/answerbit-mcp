@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.1
+
+- Added explicit EN/ZH Answerbit console metric terminology mapping (including `visibility_score` as Prominence Score / 曝光分数 vs `mention_rate` as Mention Rate / 品牌提及率) across `SKILL.md` and `references/metrics.md`.
+
 ## 2.4.0
 
 - Added monitoring schedule interpretation guidance (`monitoring_schedule` in brand context and trend metadata) so agents distinguish scheduled sampling cadence (such as twice-weekly runs) from missing data.
