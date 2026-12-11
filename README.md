@@ -1,8 +1,8 @@
 # Answerbit MCP & Agent Skills
 
-Official agent skills and plugin bundle for the **[Answerbit](https://answerbit.qq.com)** GEO (Generative Engine Optimization) MCP server.
+Official agent skills for the **[Answerbit](https://answerbit.qq.com)** GEO (Generative Engine Optimization) MCP server.
 
-Answerbit tracks how brands are mentioned, ranked, cited, and featured across AI answer engines. Pairing the remote MCP server (`https://answerbit.qq.com/mcp`) with this skill equips your AI agent to route across all **34 MCP tools** (27 read + 7 confirmed write), quote metrics with console-identical calibers, and enforce preview-before-commit guardrails on every write.
+Answerbit tracks how brands are mentioned, ranked, cited, and featured across AI answer engines. Pairing your Answerbit environment's remote MCP endpoint (for example `https://answerbit.qq.com/mcp`, or your regional deployment's `/mcp` URL) with this skill equips your AI agent to route across all **34 MCP tools** (27 read + 7 confirmed write), quote metrics with console-identical calibers, and enforce preview-before-commit guardrails on every write.
 
 ## Prerequisites
 
@@ -13,23 +13,11 @@ Answerbit tracks how brands are mentioned, ranked, cited, and featured across AI
 
 ## Client Setup
 
+> Replace `https://answerbit.qq.com/mcp` with your own Answerbit deployment's `/mcp` endpoint URL if you are using a regional / overseas edition.
+
 ### Claude Code
 
-**Option A — Bundled Plugin (MCP + Skill in one step, recommended)**
-
-Run these two commands sequentially inside Claude Code:
-
-```text
-/plugin marketplace add answerbit-ai/answerbit-mcp
-```
-
-```text
-/plugin install answerbit@answerbit-mcp
-```
-
-Then run `/mcp`, select `answerbit`, and complete browser OAuth sign-in.
-
-**Option B — Standalone CLI + Skill**
+1. Register the remote MCP server and install the official skill:
 
 ```bash
 claude mcp add --transport http answerbit https://answerbit.qq.com/mcp
@@ -38,6 +26,8 @@ claude mcp add --transport http answerbit https://answerbit.qq.com/mcp
 ```bash
 npx skills add answerbit-ai/answerbit-mcp
 ```
+
+2. Run `/mcp` inside Claude Code, select `answerbit`, and complete browser OAuth sign-in.
 
 ---
 

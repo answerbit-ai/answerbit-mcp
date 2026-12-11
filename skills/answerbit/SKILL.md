@@ -4,7 +4,7 @@ description: "Use when analyzing or managing brand GEO (Generative Engine Optimi
 allowed-tools: get_brand_context, list_workspaces, list_brands, list_titles, list_prompts, get_prompt_detail, get_brand_visibility, get_visibility_trend, compare_brand_visibility, create_competitor, get_brand_reputation, get_prompt_answers, get_prompt_answer_detail, get_brand_search_queries, get_prompt_citations, list_citation_domains, get_citation_domain, list_cited_pages, get_cited_page_detail, list_shopping_products, get_shopping_performance, get_shopping_product_detail, list_owned_articles, get_owned_article_detail, create_tracked_article, create_title, create_prompts, archive_prompts, update_prompt_metadata, trigger_prompt_run, get_credit_context, list_credit_usage, get_billing_rules, estimate_operation_cost
 metadata:
   author: Answerbit
-  version: "2.4.1"
+  version: "2.5.0"
 ---
 
 # Answerbit GEO

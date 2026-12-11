@@ -11,10 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate JSON manifests, skill metadata, links, and sanitization
+      - name: Validate skill metadata, links, and sanitization
         run: |
           python3 - <<'PY'
-          import json
           import pathlib
           import re
           import sys
@@ -22,15 +21,7 @@ jobs:
           root = pathlib.Path(".")
           errors = []
 
-          # 1. Validate JSON manifests
-          plugin = json.loads((root / ".claude-plugin/plugin.json").read_text())
-          marketplace = json.loads((root / ".claude-plugin/marketplace.json").read_text())
-          mcp = json.loads((root / ".mcp.json").read_text())
-
-          if "answerbit" not in mcp.get("mcpServers", {}):
-              errors.append(".mcp.json missing mcpServers.answerbit")
-
-          # 2. Validate SKILL.md frontmatter & version alignment
+          # 1. Validate SKILL.md frontmatter
           skill_dir = root / "skills/answerbit"
           skill_text = (skill_dir / "SKILL.md").read_text()
           m = re.match(r"^---\n(.*?)\n---\n", skill_text, re.S)
@@ -46,13 +37,6 @@ jobs:
                   errors.append("SKILL.md frontmatter name must be 'answerbit'")
               if not ver_m:
                   errors.append("SKILL.md missing metadata.version")
-              else:
-                  ver = ver_m.group(1)
-                  if plugin.get("version") != ver:
-                      errors.append(f"plugin.json version ({plugin.get('version')}) != SKILL.md ({ver})")
-                  mp_vers = [p.get("version") for p in marketplace.get("plugins", []) if p.get("name") == "answerbit"]
-                  if mp_vers != [ver]:
-                      errors.append(f"marketplace.json version ({mp_vers}) != SKILL.md ({ver})")
               if not tools_m:
                   errors.append("SKILL.md missing allowed-tools")
               else:
@@ -62,12 +46,12 @@ jobs:
                   if len(tools) == 0:
                       errors.append("SKILL.md allowed-tools is empty")
 
-          # 3. Validate relative reference links in SKILL.md
+          # 2. Validate relative reference links in SKILL.md
           for rel in re.findall(r"\]\((references/[^)]+)\)", skill_text):
               if not (skill_dir / rel).is_file():
                   errors.append(f"Broken reference link in SKILL.md: {rel}")
 
-          # 4. Sanitization & brand spelling check
+          # 3. Sanitization & brand spelling check
           forbidden = re.compile(r"woa\.com|qidian\.|127\.0\.0\.1|localhost|sk-[A-Za-z0-9]{8,}|AnswerBit")
           for path in root.rglob("*"):
               if ".git" in path.parts or not path.is_file():
