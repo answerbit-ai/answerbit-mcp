@@ -7,7 +7,7 @@
    - `get_brand_visibility(breakdown="brand")`
    - `get_brand_visibility(breakdown="platform")`
    - `get_brand_visibility(breakdown="title")`
-   - `get_visibility_trend(metric="visibility_score", granularity="day")`
+   - `get_visibility_trend(metric="visibility_score", scope={granularity: "day", compare_previous: true})`
 3. Summarize the headline metrics + deltas first, then call out the strongest/weakest platforms and topic groups.
 
 ## 2. Competitor Gap Diagnosis
