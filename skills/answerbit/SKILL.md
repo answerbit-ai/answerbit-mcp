@@ -1,15 +1,15 @@
 ---
 name: answerbit
 description: "Use when analyzing or managing brand GEO (Generative Engine Optimization) performance through the Answerbit MCP server: AI visibility, mention rate, rank, trends, competitor benchmarking, brand reputation, AI answer analysis, web search queries, citations, shopping cards, tracked content, credit usage, and confirmed write actions for prompts, competitors, titles, answer collection runs, and tracked articles. Do not use for forecasting, causal attribution, or unconfirmed mutations."
-allowed-tools: get_brand_context, list_workspaces, list_brands, list_titles, list_prompts, get_prompt_detail, get_brand_visibility, get_visibility_trend, compare_brand_visibility, create_competitor, get_brand_reputation, get_prompt_answers, get_prompt_answer_detail, get_brand_search_queries, get_prompt_citations, list_citation_domains, get_citation_domain, list_cited_pages, get_cited_page_detail, list_shopping_products, get_shopping_performance, get_shopping_product_detail, list_owned_articles, get_owned_article_detail, create_tracked_article, create_title, create_prompts, archive_prompts, update_prompt_metadata, trigger_prompt_run, get_credit_context, list_credit_usage, get_billing_rules, estimate_operation_cost
+allowed-tools: get_brand_context, list_workspaces, list_brands, list_titles, list_prompts, get_prompt_detail, update_brand, get_brand_visibility, get_visibility_trend, compare_brand_visibility, create_competitor, update_competitor, get_brand_reputation, get_prompt_answers, get_prompt_answer_detail, get_brand_search_queries, get_prompt_citations, list_citation_domains, get_citation_domain, list_cited_pages, get_cited_page_detail, list_shopping_products, get_shopping_performance, get_shopping_product_detail, list_owned_articles, get_owned_article_detail, create_tracked_article, create_title, create_prompts, archive_prompts, update_prompt_metadata, trigger_prompt_run, get_credit_context, list_credit_usage, get_billing_rules, estimate_operation_cost
 metadata:
   author: Answerbit
-  version: "2.5.2"
+  version: "2.6.0"
 ---
 
 # Answerbit GEO
 
-[Answerbit](https://answerbit.qq.com) monitors how brands appear, rank, and get cited across AI answer engines. The MCP server provides **34 tools** (27 read, 7 write) whose schemas already describe every parameter.
+[Answerbit](https://answerbit.qq.com) monitors how brands appear, rank, and get cited across AI answer engines. The MCP server provides **36 tools** (27 read, 9 write) whose schemas already describe every parameter.
 
 The numbers coming back from the server are authoritative. **Almost every mistake an agent makes is either a flow mistake** (calling brand tools before resolving which brand, using the competitor tool to compare two owned brands, or pulling full answer bodies in bulk) **or a caliber mistake** (reading "no sample" as `0%`, flipping rank direction, or treating brand spend as a separate credit balance).
 
@@ -53,7 +53,7 @@ Pull only the minimum data needed to answer the question, and drill down in stag
 
 ## 3. Before Changing Anything (Write Guardrails)
 
-All **7 write tools** (`create_title`, `create_competitor`, `create_prompts`, `archive_prompts`, `update_prompt_metadata`, `trigger_prompt_run`, `create_tracked_article`) follow a strict two-step **preview → confirm → commit** contract:
+All **9 write tools** (`update_brand`, `create_title`, `create_competitor`, `update_competitor`, `create_prompts`, `archive_prompts`, `update_prompt_metadata`, `trigger_prompt_run`, `create_tracked_article`) follow a strict two-step **preview → confirm → commit** contract:
 
 1. **Always preview first.** Never commit directly, even if the user's initial prompt sounds decisive.
 2. **Stop on ambiguity or conflicts.** If the preview flags missing inputs, duplicate names, or URL conflicts, ask the user how to resolve them instead of guessing.
@@ -74,7 +74,7 @@ All **7 write tools** (`create_title`, `create_competitor`, `create_prompts`, `a
 
 Keep this file as your primary guide; read a reference file only when the task calls for exact details (at most once per session):
 
-- **[references/tool-guide.md](references/tool-guide.md)** — Exact parameter tables, filter semantics, pagination rules, and return notes for all 34 tools.
+- **[references/tool-guide.md](references/tool-guide.md)** — Exact parameter tables, filter semantics, pagination rules, and return notes for all 36 tools.
 - **[references/metrics.md](references/metrics.md)** — Formal metric definitions, status semantics, and cross-module caliber boundaries.
 - **[references/analysis-playbooks.md](references/analysis-playbooks.md)** — End-to-end recipes for executive pulses, competitor gaps, citation audits, reputation drill-downs, shopping cards, and confirmed writes.
 - **[references/error-recovery.md](references/error-recovery.md)** — Handling ambiguous names, empty filters, expired cursors, write-state conflicts, and auth/subscription errors.

@@ -1,4 +1,4 @@
-# Answerbit MCP Tool Reference (34 Tools)
+# Answerbit MCP Tool Reference (36 Tools)
 
 ## Common Parameters
 
@@ -10,20 +10,21 @@
 
 ---
 
-## 1. Context & Catalog (6)
+## 1. Context & Catalog (7)
 
 | Tool | Required | Key optional params | Notes |
 | --- | --- | --- | --- |
-| `get_brand_context` | — | `workspace` | Returns current workspace, brand summaries, available platforms, timezone, metric definitions, and write capabilities |
+| `get_brand_context` | — | `workspace` | Returns current workspace, brand summaries (`websites`, `description`, `shop_keywords`, `website_auto_trace`, `shopping_card_enabled`, and competitor profiles), available platforms, timezone, metric definitions, and write capabilities |
 | `list_workspaces` | — | `query`, `page` | Lists workspaces accessible to the current token (returns only the bound workspace under a single-workspace grant) |
-| `list_brands` | — | `workspace`, `query`, `note`, `page` | Lists brands with `note`, `websites`, parent/child hierarchy, and competitor summaries; `query` matches name/alias/note, `note` filters by note |
+| `list_brands` | — | `workspace`, `query`, `note`, `page` | Lists brands with `note`, `websites`, `description`, `shop_keywords`, parent/child hierarchy, and competitor summaries; `query` matches name/alias/note, `note` filters by note |
 | `list_titles` | `brand` | `workspace`, `query`, `page` | Lists prompt groups (titles) under the brand |
 | `list_prompts` | `brand` | `workspace`, `scope`, `filter`, `sort_by(avg_rank\|exposure\|time)`, `sort_order(asc\|desc)`, `page` | Lists monitoring prompts with window metrics; ideal for locating weak prompts |
 | `get_prompt_detail` | `brand`, `prompt` | `workspace`, `scope` | `prompt` must be a handle returned by `list_prompts`; returns full prompt config and metrics |
+| `update_brand` | `action(prepare\|commit)`, `brand` | `workspace`, `confirmation_token`, `name`, `alias`, `websites[]`, `description`, `note`, `shop_keywords[]`, `website_auto_trace` | Patch-updates brand profile metadata (0 credits; omitted fields stay unchanged); warns if `shop_keywords` is set while shopping card monitoring is disabled; requires prepare → confirm → commit |
 
 ---
 
-## 2. Visibility, Trends & Competitors (4)
+## 2. Visibility, Trends & Competitors (5)
 
 | Tool | Required | Key optional params | Notes |
 | --- | --- | --- | --- |
@@ -31,6 +32,7 @@
 | `get_visibility_trend` | `brand` | `workspace`, `scope`(incl. `compare_previous`, `day\|week`), `filter`, `metric(visibility_score\|mention_rate\|avg_rank\|citation_count)`, `breakdown(brand\|platform)` | Time-series curve; `citation_count` aggregates tracked articles and ignores prompt-level filters |
 | `compare_brand_visibility` | `brand` | `workspace`, `competitors[]`, `scope`(incl. `compare_previous`), `filter`, `metric(visibility_score\|mention_rate\|avg_rank\|first_recommendation_rate\|top3_rate)` | Omit `competitors` to benchmark all configured competitors (parent brands automatically exclude child-family competitors) |
 | `create_competitor` | `action(prepare\|commit)`, `brand`, `names[]` | `workspace`, `confirmation_token` | Adds 1–10 tracked competitors (0 credits; skips already-tracked names and the own brand); requires prepare → confirm → commit |
+| `update_competitor` | `action(prepare\|commit)`, `brand`, `items[]` | `workspace`, `confirmation_token` | Batch patch-updates 1–10 tracked competitors (`competitor`, `name`, `alias`, `websites[]`, `description`, `shop_keywords[]`; 0 credits; omitted fields stay unchanged); warns if `shop_keywords` is set while shopping card monitoring is disabled; requires prepare → confirm → commit |
 
 ---
 
