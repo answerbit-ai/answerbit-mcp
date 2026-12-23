@@ -29,7 +29,7 @@ Always report metrics using official Answerbit console names (English names for 
 | `citation_rate` | **Official Website Citation Rate** | **品牌官网引用率** | % | Higher is better | Share of completed answers citing the brand's official domain or subdomain |
 | `citation_count` | **Tracked Article Citations** | **追踪文章引用次数** | count | Higher is better | Citations of the brand's tracked articles (trend-only; ignores prompt-level filters) |
 
-- `get_brand_visibility(breakdown="brand")` also returns `article_summary` (newly added & total tracked articles, citation count, effective rate, longest citation streak, and related article handle).
+- `get_brand_visibility(breakdown="brand", include_article_summary=true)` also returns `article_summary` (omitted by default; newly added & total tracked articles, citation count, effective rate, longest citation streak, and related article handle).
 - `get_brand_visibility(breakdown="title")` applies only `filter.titles` and `filter.tags`, ignoring `filter.prompts` and `filter.prompt_query` (flagged in `meta.warnings`).
 
 ---
