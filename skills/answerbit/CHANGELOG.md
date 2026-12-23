@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.0
+
+- Added `update_brand` and batch `update_competitor` write tools (36 tools total: 27 read + 9 write), plus expanded brand and competitor profile metadata in `get_brand_context` and `list_brands`.
+
 ## 2.5.0
 
 - Standardized setup across all Answerbit deployment regions on standalone MCP endpoint configuration + `npx skills add answerbit-ai/answerbit-mcp`, removing the single-endpoint Claude Code plugin manifest.
