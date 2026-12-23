@@ -27,7 +27,7 @@
 
 | Tool | Required | Key optional params | Notes |
 | --- | --- | --- | --- |
-| `get_brand_visibility` | `brand` | `workspace`, `scope`(incl. `compare_previous`), `filter`, `breakdown(brand\|platform\|title)` | `brand` returns 6 core metrics + `article_summary`; `platform` splits by AI platform; `title` ranks topic groups (`title` applies only title/tag filters) |
+| `get_brand_visibility` | `brand` | `workspace`, `scope`(incl. `compare_previous`), `filter`, `breakdown(brand\|platform\|title)`, `include_article_summary` | `brand` returns 6 core metrics (set `include_article_summary=true` to also return `article_summary`); `platform` splits by AI platform; `title` ranks topic groups (`title` applies only title/tag filters) |
 | `get_visibility_trend` | `brand` | `workspace`, `scope`(incl. `compare_previous`, `day\|week`), `filter`, `metric(visibility_score\|mention_rate\|avg_rank\|citation_count)`, `breakdown(brand\|platform)` | Time-series curve; `citation_count` aggregates tracked articles and ignores prompt-level filters |
 | `compare_brand_visibility` | `brand` | `workspace`, `competitors[]`, `scope`(incl. `compare_previous`), `filter`, `metric(visibility_score\|mention_rate\|avg_rank\|first_recommendation_rate\|top3_rate)` | Omit `competitors` to benchmark all configured competitors (parent brands automatically exclude child-family competitors) |
 | `create_competitor` | `action(prepare\|commit)`, `brand`, `names[]` | `workspace`, `confirmation_token` | Adds 1–10 tracked competitors (0 credits; skips already-tracked names and the own brand); requires prepare → confirm → commit |
